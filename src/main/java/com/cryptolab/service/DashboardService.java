@@ -16,8 +16,9 @@ public class DashboardService {
     private final Market market;
     PortfolioPersistenceService portfolio;
 
-    public DashboardService(Market market) {
+    public DashboardService(Market market, PortfolioPersistenceService portfolio) {
         this.market = market;
+        this.portfolio = portfolio;
     }
 
     public List<DashboardAssetResponse> getAssets() {
