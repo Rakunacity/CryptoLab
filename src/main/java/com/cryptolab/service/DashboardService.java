@@ -8,26 +8,26 @@ import org.springframework.stereotype.Service;
 import com.cryptolab.dto.DashboardAssetResponse;
 import com.cryptolab.model.CryptoAsset;
 import com.cryptolab.model.Market;
-import com.cryptolab.model.Portfolio;
+import com.cryptolab.persistence.entity.PortfolioEntity;
 
 @Service
 public class DashboardService {
 
     private final Market market;
-    private final Portfolio portfolio;
+    PortfolioPersistenceService portfolio;
 
-    public DashboardService(Market market, Portfolio portfolio) {
+    public DashboardService(Market market) {
         this.market = market;
-        this.portfolio = portfolio;
     }
 
     public List<DashboardAssetResponse> getAssets() {
+        PortfolioEntity userPortfolio = portfolio.getOrCreatePortfolio(Constants.DEMO_USER_ID);
         return market.getAllAssets().stream()
                 .sorted(Comparator.comparing(CryptoAsset::getSymbol))
                 .map(asset -> new DashboardAssetResponse(
                         asset.getSymbol(),
                         asset.getPrice(),
-                        portfolio.getCryptoAmount(asset.getSymbol())))
+                        portfolio.getCryptoAmount(userPortfolio.getId(), asset.getSymbol())))
                 .toList();
     }
 }
