@@ -35,7 +35,7 @@ public class DashboardController {
         return new PortfolioResponse(
             portfolio.getId(),
             portfolio.getCashBalance(),
-            portfolio.getOwnerName(),
+            portfolio.getOwnerId(),
             portfolio.getHoldings()
         );
     }

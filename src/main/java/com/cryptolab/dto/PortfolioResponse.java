@@ -8,6 +8,6 @@ import com.cryptolab.persistence.entity.PortfolioHoldingEntity;
 public record PortfolioResponse(
         Long id,
         BigDecimal cashBalance,
-        String ownerName,
+        Long ownerId,
         List<PortfolioHoldingEntity> holdings) {
 }

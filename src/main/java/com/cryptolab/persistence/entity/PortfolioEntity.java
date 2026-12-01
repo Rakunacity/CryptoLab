@@ -23,7 +23,7 @@ public class PortfolioEntity {
     private Long id;
 
     @Column(nullable = false, unique = true, length = 100)
-    private String ownerName;
+    private Long ownerId;
 
     @Column(nullable = false, precision = 19, scale = 8)
     private BigDecimal cashBalance;
@@ -34,8 +34,8 @@ public class PortfolioEntity {
     protected PortfolioEntity() {
     }
 
-    public PortfolioEntity(String ownerName, BigDecimal cashBalance) {
-        this.ownerName = ownerName;
+    public PortfolioEntity(Long ownerId, BigDecimal cashBalance) {
+        this.ownerId = ownerId;
         this.cashBalance = cashBalance;
     }
 
@@ -43,8 +43,8 @@ public class PortfolioEntity {
         return id;
     }
 
-    public String getOwnerName() {
-        return ownerName;
+    public Long getOwnerId() {
+        return ownerId;
     }
 
     public BigDecimal getCashBalance() {

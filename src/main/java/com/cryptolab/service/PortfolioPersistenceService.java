@@ -1,5 +1,6 @@
 package com.cryptolab.service;
 
+import java.lang.foreign.Linker.Option;
 import java.math.BigDecimal;
 import java.util.Optional;
 
@@ -21,16 +22,21 @@ public class PortfolioPersistenceService {
         this.holdingRepository = holdingRepository;
     }
 
-    public BigDecimal getCryptoAmount (Long userId, String symbol) {
-        return this.holdingRepository.findByPortfolioIdAndAssetSymbolIgnoreCase(userId, symbol);
+    public BigDecimal getCryptoAmount (Long portfolioId, String symbol) {
+         Optional<BigDecimal> amountOptional = this.holdingRepository.findCryptoAmount(portfolioId, symbol);
+
+         if(!amountOptional.isEmpty()) {
+            amountOptional.get();
+         }
+
+         return null;
     }
 
     public PortfolioEntity getOrCreatePortfolio(Long ownerId) {
         Optional<PortfolioEntity> portfolioOptional = this.portfolioRepository.findByOwnerId(ownerId);
         if (portfolioOptional.isEmpty()) {
             BigDecimal startingCash = bd("10000");
-            String ownerName = Constants.DEMO_USER_NAME;
-            return portfolioRepository.save(new PortfolioEntity(ownerName, startingCash));
+            return portfolioRepository.save(new PortfolioEntity(ownerId, startingCash));
         } else {
             return portfolioOptional.get();
         }
