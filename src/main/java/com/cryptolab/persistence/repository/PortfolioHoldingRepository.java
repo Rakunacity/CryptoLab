@@ -17,8 +17,8 @@ public interface PortfolioHoldingRepository extends JpaRepository<PortfolioHoldi
     @Query("""
                 SELECT h.amount FROM
                 PortfolioHoldingEntity h
-                WHERE h.id = :portfolioId
-                AND LOWER(h.assetSymbol) = LOWER(assetSymbol)
+                WHERE h.portfolio.id = :portfolioId
+                AND LOWER(h.assetSymbol) = LOWER(:assetSymbol)
             """)
 
     Optional<BigDecimal> findCryptoAmount(

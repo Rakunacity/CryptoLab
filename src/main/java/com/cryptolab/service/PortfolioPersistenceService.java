@@ -23,13 +23,7 @@ public class PortfolioPersistenceService {
     }
 
     public BigDecimal getCryptoAmount (Long portfolioId, String symbol) {
-         Optional<BigDecimal> amountOptional = this.holdingRepository.findCryptoAmount(portfolioId, symbol);
-
-         if(!amountOptional.isEmpty()) {
-            return amountOptional.get();
-         }
-
-         return null;
+         return this.holdingRepository.findCryptoAmount(portfolioId, symbol).orElse(BigDecimal.ZERO);
     }
 
     public PortfolioEntity getOrCreatePortfolio(Long ownerId) {
