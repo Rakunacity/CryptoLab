@@ -31,12 +31,6 @@ public class DashboardController {
 
     @GetMapping("/portfolio")
     public PortfolioResponse getPortfolio(Long ownerId) {
-        PortfolioEntity portfolio= portfolioService.getOrCreatePortfolio(ownerId);
-        return new PortfolioResponse(
-            portfolio.getId(),
-            portfolio.getCashBalance(),
-            portfolio.getOwnerId(),
-            portfolio.getHoldings() 
-        );
+        return portfolioService.getPortfolioResponse(ownerId);
     }
 }

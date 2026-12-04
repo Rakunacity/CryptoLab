@@ -25,4 +25,15 @@ public interface PortfolioHoldingRepository extends JpaRepository<PortfolioHoldi
             @Param("portfolioId") Long portfolioId,
             @Param("assetSymbol") String assetSymbol);
 
+
+    @Query("""
+                SELECT h.asset_symbol, h.amount FROM
+                PortfolioHoldingEntity h
+                WHERE h.portfolio.owner_id = :ownerId
+            """)
+
+    List<PortfolioHoldingEntity> findByOwnerId(
+                    @Param("ownerId") Long ownerId
+    );
+
 }
