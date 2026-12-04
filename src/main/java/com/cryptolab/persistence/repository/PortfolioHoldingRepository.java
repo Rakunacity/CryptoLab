@@ -27,9 +27,9 @@ public interface PortfolioHoldingRepository extends JpaRepository<PortfolioHoldi
 
 
     @Query("""
-                SELECT h.asset_symbol, h.amount FROM
+                SELECT h FROM
                 PortfolioHoldingEntity h
-                WHERE h.portfolio.owner_id = :ownerId
+                WHERE h.portfolio.ownerId = :ownerId
             """)
 
     List<PortfolioHoldingEntity> findByOwnerId(
