@@ -47,7 +47,7 @@ public class PortfolioPersistenceService {
     public PortfolioResponse getPortfolioResponse(Long ownerId) {
         List<PortfolioHoldingEntity> holdings = holdingRepository.findByOwnerId(ownerId);
 
-        PortfolioEntity userPortfolio = getOrCreatePortfolio(Constants.DEMO_USER_ID);
+        PortfolioEntity userPortfolio = getOrCreatePortfolio(ownerId);
         return PortfolioResponse.builder()
                 .id(userPortfolio.getId())
                 .cashBalance(userPortfolio.getCashBalance())

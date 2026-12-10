@@ -51,6 +51,16 @@ public class PortfolioEntity {
         return cashBalance;
     }
 
+    public BigDecimal deductCash(BigDecimal amount) {
+        this.cashBalance = this.cashBalance.subtract(amount);
+        return this.cashBalance;
+    }
+
+    public BigDecimal addCash(BigDecimal amount) {
+        this.cashBalance = this.cashBalance.add(amount);
+        return this.cashBalance;
+    }
+
     public List<PortfolioHoldingEntity> getHoldings() {
         return holdings;
     }

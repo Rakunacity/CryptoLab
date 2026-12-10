@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cryptolab.dto.DashboardAssetResponse;
@@ -25,12 +26,12 @@ public class DashboardController {
     }
 
     @GetMapping("/assets")
-    public List<DashboardAssetResponse> getAssets() {
-        return dashboardService.getAssets();
+    public List<DashboardAssetResponse> getAssets(@RequestParam Long ownerId) {
+        return dashboardService.getAssets(ownerId);
     }
 
     @GetMapping("/portfolio")
-    public PortfolioResponse getPortfolio(Long ownerId) {
+    public PortfolioResponse getPortfolio(@RequestParam Long ownerId) {
         return portfolioService.getPortfolioResponse(ownerId);
     }
 }

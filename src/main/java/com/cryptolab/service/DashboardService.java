@@ -21,8 +21,8 @@ public class DashboardService {
         this.portfolio = portfolio;
     }
 
-    public List<DashboardAssetResponse> getAssets() {
-        PortfolioEntity userPortfolio = portfolio.getOrCreatePortfolio(Constants.DEMO_USER_ID);
+    public List<DashboardAssetResponse> getAssets(Long ownerId) {
+        PortfolioEntity userPortfolio = portfolio.getOrCreatePortfolio(ownerId);
         return market.getAllAssets().stream()
                 .sorted(Comparator.comparing(CryptoAsset::getSymbol))
                 .map(asset -> new DashboardAssetResponse(
