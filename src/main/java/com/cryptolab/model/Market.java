@@ -16,18 +16,29 @@ public class Market {
         return this.market.get(symbol.toUpperCase());
     }
 
+    public BigDecimal getPrice(String symbol) {
+        CryptoAsset asset = this.getAsset(symbol);
+        if (asset != null) {
+            return asset.getPrice();
+        }
+
+        return null;
+    }
+
     public Collection<CryptoAsset> getAllAssets() {
         return this.market.values();
     }
 
     public void changeAssetPrice(String symbol, BigDecimal price) {
 
-        if(price.compareTo(BigDecimal.ZERO) <= 0 ) return; 
+        if (price.compareTo(BigDecimal.ZERO) <= 0)
+            return;
 
         String symbolUpperCase = symbol.toUpperCase();
         CryptoAsset asset = this.getAsset(symbolUpperCase);
 
-        if(asset == null) return;
+        if (asset == null)
+            return;
 
         asset.changePrice(price);
     }
